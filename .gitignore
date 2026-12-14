@@ -1,0 +1,78 @@
+# ---------------- 密钥与配置（绝不提交）
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# ---------------- Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+venv/
+.venv/
+env/
+ENV/
+
+# ---------------- 数据与运行时产物
+# 聊天记录、决策日志、Token 等含真实用户数据，不入库
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+data/tmp/
+data/shots/
+data/probe/
+data/*.log
+
+# 界面配置：含 LLM API Key 明文，绝不提交
+data/settings.json
+data/agent.pid
+
+# 浏览器 profile 与登录态
+data/*_profile/
+data/dbg*/
+data/pdd/
+*.har
+chrome-profile/
+pdd-chrome-profile/
+
+# 自检/调试临时产物
+data/_check_*.db*
+data/_*.db*
+data/_pwtest.txt
+.rollback/
+
+# 保留知识库与评估集（这些是要版本管理的）
+!data/kb/
+!data/eval/
+
+# ---------------- 浏览器与抓包产物
+*.har
+chrome-profile/
+pdd-chrome-profile/
+
+# ---------------- 编辑器与系统
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------- 测试与缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# ---------------- 会话运行时目录（非项目内容）
+.tmem/
